@@ -153,12 +153,13 @@
 
         <!-- Navegación Desktop -->
         <nav class="hidden lg:flex items-center gap-1 bg-white/50 p-1 rounded-xl border border-white/80" aria-label="Navegación principal">
-          <button type="button" data-nav="inicio" onclick="showSection('inicio')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Inicio</button>
-          <button type="button" data-nav="sobre-nosotros" onclick="showSection('sobre-nosotros')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Sobre Nosotros</button>
-          <button type="button" data-nav="premios" onclick="showSection('premios')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Premios</button>
-          <button type="button" data-nav="catalogo" onclick="showSection('catalogo')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Catálogo</button>
-          <button type="button" data-nav="cotizar" onclick="showSection('cotizar')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Cotizar</button>
-          <button type="button" data-nav="contacto" onclick="showSection('contacto')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Contacto</button>
+          <button type="button" data-nav="inicio" onclick="showSection('inicio')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Inicio</button>
+          <button type="button" data-nav="sobre-nosotros" onclick="showSection('sobre-nosotros')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Sobre Nosotros</button>
+          <button type="button" data-nav="premios" onclick="showSection('premios')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Premios</button>
+          <button type="button" data-nav="catalogo" onclick="showSection('catalogo')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Catálogo</button>
+          <button type="button" data-nav="opiniones" onclick="showSection('opiniones')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Opiniones</button>
+          <button type="button" data-nav="cotizar" onclick="showSection('cotizar')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Cotizar</button>
+          <button type="button" data-nav="contacto" onclick="showSection('contacto')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Contacto</button>
         </nav>
 
         <!-- Botón Hamburguesa (Móvil / Tablet) -->
@@ -180,6 +181,7 @@
         <button type="button" data-nav="sobre-nosotros" onclick="showSection('sobre-nosotros')" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition">Sobre Nosotros</button>
         <button type="button" data-nav="premios" onclick="showSection('premios')" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition">Premios</button>
         <button type="button" data-nav="catalogo" onclick="showSection('catalogo')" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition">Catálogo</button>
+        <button type="button" data-nav="opiniones" onclick="showSection('opiniones')" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition">Opiniones</button>
         <button type="button" data-nav="cotizar" onclick="showSection('cotizar')" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition">Cotizar</button>
         <button type="button" data-nav="contacto" onclick="showSection('contacto')" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition">Contacto</button>
       </div>
@@ -294,8 +296,8 @@
             <button type="button" onclick="showSection('premios')" class="px-5 py-3 rounded-xl liquid-btn-red text-white text-xs font-bold uppercase tracking-wider transition">
               Ver Premios y Reconocimientos
             </button>
-            <button type="button" onclick="showSection('catalogo')" class="px-5 py-3 rounded-xl liquid-btn-glass text-[#111111] text-xs font-bold uppercase tracking-wider transition">
-              Ir al Catálogo
+            <button type="button" onclick="showSection('opiniones')" class="px-5 py-3 rounded-xl liquid-btn-glass text-[#111111] text-xs font-bold uppercase tracking-wider transition">
+              Opiniones de Clientes
             </button>
           </div>
         </div>
@@ -481,7 +483,186 @@
       </div>
     </section>
 
-    <!-- 5. COTIZAR (SIN CAMPO DE CHASIS) -->
+    <!-- 5. OPINIONES DE CLIENTES (RESEÑAS DE GOOGLE) -->
+    <section id="opiniones" class="page-section hidden py-10 sm:py-14 lg:py-18 min-h-[70vh]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Reseñas Verificadas en Google</span>
+            <h2 class="font-display font-black text-3xl sm:text-4xl text-[#111111] uppercase mt-1">Qué Dicen Nuestros Clientes</h2>
+            <p class="text-neutral-600 mt-2">La experiencia real de quienes nos eligen todos los días en San Juan por atención, stock y precios competitivos.</p>
+          </div>
+
+          <a href="https://www.google.com/maps/search/?api=1&query=Autochapa+Morales+Av.+Rioja+Norte+546,+San+Juan,+Argentina" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl liquid-btn-glass text-[#111111] text-xs font-bold uppercase tracking-wider shrink-0 transition">
+            <span>Ver en Google Maps</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <!-- Grilla de 8 Reseñas -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- 1. Jorge Luis Mugnos -->
+          <article class="liquid-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-[#111111] text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">JM</div>
+                  <div>
+                    <h3 class="font-bold text-sm text-[#111111] leading-tight">Jorge Luis Mugnos</h3>
+                    <p class="text-[11px] text-neutral-500">Local Guide · 111 opiniones</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-medium text-neutral-400 shrink-0">Hace un mes</span>
+              </div>
+              <div class="flex items-center gap-0.5 text-amber-400 text-base" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p class="text-sm text-neutral-700 leading-relaxed">"Excelente."</p>
+            </div>
+            <div class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider pt-2 border-t border-neutral-200/60">Reseña en Google</div>
+          </article>
+
+          <!-- 2. Jose Colpas -->
+          <article class="liquid-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-[#D91414] text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">JC</div>
+                  <div>
+                    <h3 class="font-bold text-sm text-[#111111] leading-tight">Jose Colpas</h3>
+                    <p class="text-[11px] text-neutral-500">Local Guide · 87 opiniones</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-medium text-neutral-400 shrink-0">Hace 3 meses</span>
+              </div>
+              <div class="flex items-center gap-0.5 text-amber-400 text-base" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p class="text-sm text-neutral-700 leading-relaxed">"Muy bien, atienden bien y rapido. Tienen todo lo que uno busca referido a las autopartes y un precio acorde"</p>
+            </div>
+            <div class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider pt-2 border-t border-neutral-200/60">Reseña en Google</div>
+          </article>
+
+          <!-- 3. Sebastian Basso -->
+          <article class="liquid-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-purple-700 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">S</div>
+                  <div>
+                    <h3 class="font-bold text-sm text-[#111111] leading-tight">Sebastian Basso</h3>
+                    <p class="text-[11px] text-neutral-500">2 opiniones</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-medium text-neutral-400 shrink-0">Hace 4 meses</span>
+              </div>
+              <div class="flex items-center gap-0.5 text-amber-400 text-base" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p class="text-sm text-neutral-700 leading-relaxed">"Excelente atencion!!! Se tomó la molestia de explicar todo al detalle con la compra que necesitaba!!!"</p>
+            </div>
+            <div class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider pt-2 border-t border-neutral-200/60">Reseña en Google</div>
+          </article>
+
+          <!-- 4. Pablo Calibar -->
+          <article class="liquid-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-amber-500 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">PC</div>
+                  <div>
+                    <h3 class="font-bold text-sm text-[#111111] leading-tight">Pablo Calibar</h3>
+                    <p class="text-[11px] text-neutral-500">Local Guide · 85 opiniones</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-medium text-neutral-400 shrink-0">Hace 10 meses</span>
+              </div>
+              <div class="flex items-center gap-0.5 text-base" aria-label="4 de 5 estrellas">
+                <span class="text-amber-400">★★★★</span><span class="text-neutral-300">★</span>
+              </div>
+              <p class="text-sm text-neutral-700 leading-relaxed">"excelente precio y calidad"</p>
+            </div>
+            <div class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider pt-2 border-t border-neutral-200/60">Reseña en Google</div>
+          </article>
+
+          <!-- 5. Fabian Romera -->
+          <article class="liquid-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-[#111111] text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">FR</div>
+                  <div>
+                    <h3 class="font-bold text-sm text-[#111111] leading-tight">Fabian Romera</h3>
+                    <p class="text-[11px] text-neutral-500">Local Guide · 89 opiniones</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-medium text-neutral-400 shrink-0">Hace 2 años</span>
+              </div>
+              <div class="flex items-center gap-0.5 text-amber-400 text-base" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p class="text-sm text-neutral-700 leading-relaxed">"Excelente atención por parte de todo el personal, además de unos muy buenos precios. Un lugar altamente recomendable."</p>
+            </div>
+            <div class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider pt-2 border-t border-neutral-200/60">Reseña en Google</div>
+          </article>
+
+          <!-- 6. Omar Perez -->
+          <article class="liquid-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-indigo-700 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">O</div>
+                  <div>
+                    <h3 class="font-bold text-sm text-[#111111] leading-tight">Omar Perez</h3>
+                    <p class="text-[11px] text-neutral-500">Local Guide · 36 opiniones</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-medium text-neutral-400 shrink-0">Hace 2 años</span>
+              </div>
+              <div class="flex items-center gap-0.5 text-amber-400 text-base" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p class="text-sm text-neutral-700 leading-relaxed">"Muy buena atención y precios excelentes"</p>
+            </div>
+            <div class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider pt-2 border-t border-neutral-200/60">Reseña en Google</div>
+          </article>
+
+          <!-- 7. Benito Saavedra -->
+          <article class="liquid-card rounded-2xl p-6 flex flex-col justify-between gap-4 md:col-span-2 lg:col-span-2">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-neutral-700 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">BS</div>
+                  <div>
+                    <h3 class="font-bold text-sm text-[#111111] leading-tight">Benito Saavedra</h3>
+                    <p class="text-[11px] text-neutral-500">Local Guide · 288 opiniones</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-medium text-neutral-400 shrink-0">Hace 3 años</span>
+              </div>
+              <div class="flex items-center gap-0.5 text-base" aria-label="4 de 5 estrellas">
+                <span class="text-amber-400">★★★★</span><span class="text-neutral-300">★</span>
+              </div>
+              <p class="text-sm text-neutral-700 leading-relaxed">"Tienen "de todo" y lo que no, lo consiguen. Buena atención y buenos precios respecto a otros negocios que se dedican al mismo rubro. No hay que dejar de consultarles precios antes de comprar cualquier repuesto referido a chapas y demás accesorios para automotores...siempre tienen mejores precios..."</p>
+            </div>
+            <div class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider pt-2 border-t border-neutral-200/60">Reseña en Google</div>
+          </article>
+
+          <!-- 8. Raúl Osvaldo Páez -->
+          <article class="liquid-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-emerald-700 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">RP</div>
+                  <div>
+                    <h3 class="font-bold text-sm text-[#111111] leading-tight">Raúl Osvaldo Páez</h3>
+                    <p class="text-[11px] text-neutral-500">Local Guide · 144 opiniones</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-medium text-neutral-400 shrink-0">Hace 4 años</span>
+              </div>
+              <div class="flex items-center gap-0.5 text-amber-400 text-base" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p class="text-sm text-neutral-700 leading-relaxed">"Buenas y dedicada atención, precios muy razonables, (en mi caso), menor al que se consigue por internet."</p>
+            </div>
+            <div class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider pt-2 border-t border-neutral-200/60">Reseña en Google</div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COTIZAR (SIN CAMPO DE CHASIS) -->
     <section id="cotizar" class="page-section hidden py-10 sm:py-14 lg:py-18 min-h-[70vh]">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-8">
@@ -524,7 +705,7 @@
       </div>
     </section>
 
-    <!-- 6. CONTACTO (CON MAPA INTERACTIVO E INSTAGRAM) -->
+    <!-- 7. CONTACTO (CON MAPA INTERACTIVO E INSTAGRAM) -->
     <section id="contacto" class="page-section hidden py-10 sm:py-14 lg:py-18 min-h-[70vh]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div class="max-w-2xl">
@@ -664,7 +845,7 @@
   <script>
     const WHATSAPP_NUMBER = '5492645037769';
     const EMAIL_ADDRESS = 'autochapamorales@gmail.com';
-    const VALID_SECTIONS = ['inicio', 'sobre-nosotros', 'premios', 'catalogo', 'cotizar', 'contacto'];
+    const VALID_SECTIONS = ['inicio', 'sobre-nosotros', 'premios', 'catalogo', 'opiniones', 'cotizar', 'contacto'];
 
     function showSection(sectionId) {
       if (!VALID_SECTIONS.includes(sectionId)) sectionId = 'inicio';
