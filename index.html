@@ -40,24 +40,106 @@
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #FFFFFF;
+      background-color: #F4F5F7;
       color: #111111;
+      background-image:
+        radial-gradient(at 8% 12%, rgba(217, 20, 20, 0.08) 0px, transparent 42%),
+        radial-gradient(at 92% 18%, rgba(17, 17, 17, 0.07) 0px, transparent 45%),
+        radial-gradient(at 78% 85%, rgba(217, 20, 20, 0.06) 0px, transparent 45%),
+        radial-gradient(at 15% 88%, rgba(148, 163, 184, 0.14) 0px, transparent 50%);
+      background-attachment: fixed;
     }
+
     h1, h2, h3, .font-display {
       font-family: 'Barlow', sans-serif;
     }
 
+    /* ===== ESTÉTICA LIQUID GLASS ===== */
+    .liquid-nav {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 8px 30px rgba(17, 17, 17, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .liquid-card {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 10px 32px rgba(17, 17, 17, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(17, 17, 17, 0.03);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .liquid-card:hover {
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow:
+        0 16px 40px rgba(17, 17, 17, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .liquid-pill {
+      background: rgba(17, 17, 17, 0.84);
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 6px 18px rgba(17, 17, 17, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .liquid-btn-red {
+      background: linear-gradient(180deg, rgba(229, 28, 28, 0.96) 0%, rgba(196, 14, 14, 0.96) 100%);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 8px 20px rgba(217, 20, 20, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .liquid-btn-red:hover {
+      background: linear-gradient(180deg, rgba(217, 20, 20, 1) 0%, rgba(175, 12, 12, 1) 100%);
+    }
+
+    .liquid-btn-glass {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid rgba(17, 17, 17, 0.16);
+      box-shadow: 0 4px 14px rgba(17, 17, 17, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .liquid-btn-glass:hover {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(17, 17, 17, 0.35);
+    }
+
+    .liquid-wsp {
+      background: linear-gradient(180deg, rgba(37, 211, 102, 0.92) 0%, rgba(26, 184, 85, 0.95) 100%);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow:
+        0 12px 28px rgba(37, 211, 102, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
     /* Animación suave al cambiar de vista */
     .page-section {
-      animation: fadeIn 0.22s ease-out;
+      animation: fadeIn 0.25s ease-out;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     /* Estilos de impresión A4 para la Carpeta de Proveedor */
     @media print {
+      body {
+        background: #FFFFFF !important;
+      }
       body * {
         visibility: hidden;
       }
@@ -86,75 +168,77 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-white text-[#111111] antialiased selection:bg-[#D91414] selection:text-white">
+<body class="min-h-screen flex flex-col text-[#111111] antialiased selection:bg-[#D91414] selection:text-white">
 
-  <!-- ==================== NAVBAR RESPONSIVE ==================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-neutral-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <!-- Marca (vuelve a Inicio) -->
-      <button type="button" onclick="showSection('inicio')" class="flex items-center gap-3 shrink-0 text-left">
-        <img src="./logo.png" alt="Logo AUTOCHAPA MORALES" class="h-11 sm:h-12 w-auto object-contain">
-        <div class="hidden sm:block leading-tight">
-          <div class="font-display font-extrabold text-lg tracking-tight text-[#111111]">AUTOCHAPA MORALES</div>
-          <div class="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Camionetas · Flotas · Todo Vehículo</div>
+  <!-- ==================== NAVBAR FLOTANTE LIQUID GLASS ==================== -->
+  <div class="sticky top-0 z-40 px-3 sm:px-6 pt-3">
+    <header class="liquid-nav max-w-7xl mx-auto rounded-2xl">
+      <div class="px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between gap-4 py-2.5">
+        <!-- Marca -->
+        <button type="button" onclick="showSection('inicio')" class="flex items-center gap-3 shrink-0 text-left">
+          <img src="./logo.png" alt="Logo AUTOCHAPA MORALES" class="h-10 sm:h-12 w-auto object-contain">
+          <div class="hidden sm:block leading-tight">
+            <div class="font-display font-extrabold text-lg tracking-tight text-[#111111]">AUTOCHAPA MORALES</div>
+            <div class="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Camionetas · Flotas · Todo Vehículo</div>
+          </div>
+        </button>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden lg:flex items-center gap-1 bg-white/50 p-1 rounded-xl border border-white/80" aria-label="Navegación principal">
+          <button type="button" data-nav="inicio" onclick="showSection('inicio')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Inicio</button>
+          <button type="button" data-nav="sobre-nosotros" onclick="showSection('sobre-nosotros')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Sobre Nosotros</button>
+          <button type="button" data-nav="premios" onclick="showSection('premios')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Premios</button>
+          <button type="button" data-nav="catalogo" onclick="showSection('catalogo')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Catálogo</button>
+          <button type="button" data-nav="cotizar" onclick="showSection('cotizar')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Cotizar</button>
+          <button type="button" data-nav="contacto" onclick="showSection('contacto')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Contacto</button>
+        </nav>
+
+        <!-- Acciones Desktop + Menú Móvil -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" onclick="openDossier()" class="hidden md:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl liquid-btn-glass text-[#111111] text-xs font-bold uppercase tracking-wider transition whitespace-nowrap">
+            Carpeta Proveedor
+          </button>
+
+          <!-- Botón Hamburguesa (Móvil / Tablet) -->
+          <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl liquid-btn-glass text-[#111111] transition" aria-label="Abrir menú" aria-expanded="false">
+            <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
         </div>
-      </button>
-
-      <!-- Navegación Desktop -->
-      <nav class="hidden lg:flex items-center gap-1" aria-label="Navegación principal">
-        <button type="button" data-nav="inicio" onclick="showSection('inicio')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Inicio</button>
-        <button type="button" data-nav="sobre-nosotros" onclick="showSection('sobre-nosotros')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Sobre Nosotros</button>
-        <button type="button" data-nav="premios" onclick="showSection('premios')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Premios</button>
-        <button type="button" data-nav="catalogo" onclick="showSection('catalogo')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Catálogo</button>
-        <button type="button" data-nav="cotizar" onclick="showSection('cotizar')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Cotizar</button>
-        <button type="button" data-nav="contacto" onclick="showSection('contacto')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Contacto</button>
-      </nav>
-
-      <!-- Acciones Desktop + Botón Menú Móvil -->
-      <div class="flex items-center gap-2.5 shrink-0">
-        <button type="button" onclick="openDossier()" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border-2 border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white text-xs font-bold uppercase tracking-wider transition whitespace-nowrap">
-          Carpeta Proveedor
-        </button>
-
-        <!-- Botón Hamburguesa (Móvil / Tablet) -->
-        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg border border-neutral-300 text-[#111111] hover:bg-neutral-100 transition" aria-label="Abrir menú" aria-expanded="false">
-          <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-          <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
       </div>
-    </div>
 
-    <!-- Menú Desplegable Móvil -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-neutral-200 px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
-      <button type="button" data-nav="inicio" onclick="showSection('inicio')" class="nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition">Inicio</button>
-      <button type="button" data-nav="sobre-nosotros" onclick="showSection('sobre-nosotros')" class="nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition">Sobre Nosotros</button>
-      <button type="button" data-nav="premios" onclick="showSection('premios')" class="nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition">Premios</button>
-      <button type="button" data-nav="catalogo" onclick="showSection('catalogo')" class="nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition">Catálogo</button>
-      <button type="button" data-nav="cotizar" onclick="showSection('cotizar')" class="nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition">Cotizar</button>
-      <button type="button" data-nav="contacto" onclick="showSection('contacto')" class="nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition">Contacto</button>
-      <div class="pt-2 mt-2 border-t border-neutral-200">
-        <button type="button" onclick="openDossier(); closeMobileMenu();" class="w-full py-2.5 px-4 rounded-lg border-2 border-[#111111] text-[#111111] text-xs font-bold uppercase tracking-wider">
-          Ver Carpeta de Proveedor
-        </button>
+      <!-- Menú Desplegable Móvil -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-white/70 px-4 pt-3 pb-4 space-y-1.5">
+        <button type="button" data-nav="inicio" onclick="showSection('inicio')" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition">Inicio</button>
+        <button type="button" data-nav="sobre-nosotros" onclick="showSection('sobre-nosotros')" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition">Sobre Nosotros</button>
+        <button type="button" data-nav="premios" onclick="showSection('premios')" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition">Premios</button>
+        <button type="button" data-nav="catalogo" onclick="showSection('catalogo')" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition">Catálogo</button>
+        <button type="button" data-nav="cotizar" onclick="showSection('cotizar')" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition">Cotizar</button>
+        <button type="button" data-nav="contacto" onclick="showSection('contacto')" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition">Contacto</button>
+        <div class="pt-2 mt-2 border-t border-neutral-200/70">
+          <button type="button" onclick="openDossier(); closeMobileMenu();" class="w-full py-2.5 px-4 rounded-xl liquid-btn-glass text-[#111111] text-xs font-bold uppercase tracking-wider">
+            Ver Carpeta de Proveedor
+          </button>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
 
   <!-- ==================== CONTENIDO PRINCIPAL (VISTAS SEPARADAS) ==================== -->
   <main class="flex-1">
 
     <!-- 1. INICIO -->
-    <section id="inicio" class="page-section bg-white py-12 sm:py-16 lg:py-20">
+    <section id="inicio" class="page-section py-10 sm:py-14 lg:py-18">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
           <!-- Columna Izquierda -->
           <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111111] text-white text-[11px] font-bold uppercase tracking-widest">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full liquid-pill text-white text-[11px] font-bold uppercase tracking-widest">
               <span class="w-2 h-2 rounded-full bg-[#D91414]"></span>
               Proveedor Local San Juan · Camionetas 4x4 &amp; Todo Tipo de Vehículos
             </div>
@@ -163,38 +247,38 @@
               Repuestos y Equipamiento para <span class="text-[#D91414]">Camionetas y Flotas Mineras</span>
             </h1>
 
-            <p class="text-base sm:text-lg text-neutral-600 max-w-2xl leading-relaxed">
+            <p class="text-base sm:text-lg text-neutral-700 max-w-2xl leading-relaxed">
               Especialistas en abastecer a contratistas mineros, empresas de <em class="italic">rent a car</em>, logística y talleres en San Juan con chapa, carrocería, ópticas y equipamiento 4x4 para <strong class="text-[#111111]">Toyota Hilux, Ford Ranger, VW Amarok</strong> y otras pick-ups. Además, contamos con <strong class="text-[#111111]">repuestos nuevos nacionales e importados para todos los vehículos: autos, camionetas, SUVs y utilitarios</strong>.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-2">
-              <button type="button" onclick="showSection('catalogo')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#D91414] hover:bg-[#B30E0E] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition">
+              <button type="button" onclick="showSection('catalogo')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl liquid-btn-red text-white text-xs font-bold uppercase tracking-wider transition">
                 Ver Catálogo
               </button>
-              <button type="button" onclick="showSection('cotizar')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg border-2 border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white text-xs font-bold uppercase tracking-wider transition">
+              <button type="button" onclick="showSection('cotizar')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl liquid-btn-glass text-[#111111] text-xs font-bold uppercase tracking-wider transition">
                 Solicitar Cotización
               </button>
-              <button type="button" onclick="openDossier()" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-[#F7F7F7] hover:bg-neutral-200 text-[#111111] text-xs font-bold uppercase tracking-wider transition">
+              <button type="button" onclick="openDossier()" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl liquid-btn-glass text-neutral-700 text-xs font-bold uppercase tracking-wider transition">
                 Carpeta de Proveedor
               </button>
             </div>
           </div>
 
-          <!-- Columna Derecha: Tarjeta Institucional con Foto del Frente -->
+          <!-- Columna Derecha: Tarjeta Liquid Glass con Foto del Frente -->
           <div class="lg:col-span-5">
-            <div class="bg-white rounded-2xl border-2 border-[#111111] border-t-[6px] border-t-[#D91414] shadow-xl overflow-hidden">
-              <div class="flex items-center justify-between px-6 py-3 bg-[#F7F7F7] border-b border-[#E5E7EB]">
+            <div class="liquid-card rounded-3xl border-t-[5px] border-t-[#D91414] overflow-hidden">
+              <div class="flex items-center justify-between px-6 py-3.5 bg-white/50 border-b border-white/80">
                 <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#111111]">
                   <span class="w-2 h-2 rounded-full bg-[#D91414]"></span>
                   Desde 1992 · San Juan
                 </span>
-                <span class="px-2.5 py-0.5 rounded-md bg-[#111111] text-white text-[10px] font-bold uppercase tracking-widest">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#111111] text-white text-[10px] font-bold uppercase tracking-widest">
                   Respaldo B2B
                 </span>
               </div>
 
               <!-- Foto del frente del negocio -->
-              <div class="w-full h-56 sm:h-64 overflow-hidden border-b border-[#E5E7EB] bg-neutral-100">
+              <div class="w-full h-56 sm:h-64 overflow-hidden border-b border-white/80 bg-neutral-100">
                 <img
                   src="./frente.jpeg"
                   alt="Frente de AutoChapa Morales en Av. Rioja Norte 546, San Juan"
@@ -203,21 +287,21 @@
               </div>
 
               <!-- Datos clave -->
-              <div class="p-6 bg-white space-y-3.5">
+              <div class="p-6 space-y-3.5">
                 <div class="flex items-center gap-3 text-sm">
-                  <span class="w-6 h-6 rounded-full bg-red-50 text-[#D91414] flex items-center justify-center font-bold shrink-0">✓</span>
+                  <span class="w-6 h-6 rounded-full bg-red-500/10 text-[#D91414] flex items-center justify-center font-bold shrink-0">✓</span>
                   <p class="text-neutral-700"><strong class="text-[#111111]">Foco en camionetas 4x4</strong> y repuestos para autos, SUVs y utilitarios.</p>
                 </div>
                 <div class="flex items-center gap-3 text-sm">
-                  <span class="w-6 h-6 rounded-full bg-red-50 text-[#D91414] flex items-center justify-center font-bold shrink-0">✓</span>
+                  <span class="w-6 h-6 rounded-full bg-red-500/10 text-[#D91414] flex items-center justify-center font-bold shrink-0">✓</span>
                   <p class="text-neutral-700"><strong class="text-[#111111]">Respuesta en el día</strong> por WhatsApp Corporativo y Email.</p>
                 </div>
                 <div class="flex items-center gap-3 text-sm">
-                  <span class="w-6 h-6 rounded-full bg-red-50 text-[#D91414] flex items-center justify-center font-bold shrink-0">✓</span>
+                  <span class="w-6 h-6 rounded-full bg-red-500/10 text-[#D91414] flex items-center justify-center font-bold shrink-0">✓</span>
                   <p class="text-neutral-700"><strong class="text-[#111111]">Facturación A</strong> y autopartes nuevas nacionales e importadas.</p>
                 </div>
 
-                <div class="pt-3 mt-3 border-t border-neutral-200 flex items-center justify-between text-xs text-neutral-500">
+                <div class="pt-3 mt-3 border-t border-neutral-200/70 flex items-center justify-between text-xs text-neutral-600">
                   <span>Av. Rioja Norte 546, San Juan Capital</span>
                   <a href="https://wa.me/5492645037769" target="_blank" rel="noopener" class="font-bold text-[#D91414] hover:underline">264 503-7769</a>
                 </div>
@@ -230,39 +314,41 @@
     </section>
 
     <!-- 2. SOBRE NOSOTROS -->
-    <section id="sobre-nosotros" class="page-section hidden bg-white py-12 sm:py-16 lg:py-20">
+    <section id="sobre-nosotros" class="page-section hidden py-10 sm:py-14 lg:py-18">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-8">
-          <span class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Nuestra Historia</span>
-          <h2 class="font-display font-black text-3xl sm:text-4xl text-[#111111] uppercase mt-1">Sobre Nosotros</h2>
-          <div class="w-16 h-1 bg-[#D91414] mt-3"></div>
-        </div>
+        <div class="liquid-card rounded-3xl p-7 sm:p-10">
+          <div class="mb-7">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Nuestra Historia</span>
+            <h2 class="font-display font-black text-3xl sm:text-4xl text-[#111111] uppercase mt-1">Sobre Nosotros</h2>
+            <div class="w-16 h-1 bg-[#D91414] rounded-full mt-3"></div>
+          </div>
 
-        <div class="space-y-5 text-base sm:text-lg text-neutral-700 leading-relaxed">
-          <p>
-            <strong class="text-[#111111]">AUTOCHAPA MORALES</strong> fue fundada en el año <strong class="text-[#111111]">1992 por Carlos Morales</strong>, luego de décadas de trayectoria como reconocido tallerista de la provincia de San Juan. Esa experiencia directa en el oficio marcó desde el primer día nuestro criterio técnico: conocer cada vehículo en detalle para ofrecer soluciones precisas, confiables y duraderas.
-          </p>
-          <p>
-            Actualmente somos una <strong class="text-[#111111]">empresa netamente familiar</strong>, arraigada en San Juan y dedicada a la comercialización de <strong class="text-[#111111]">autopartes nuevas, tanto nacionales como importadas, para todo tipo de vehículos: autos, camionetas, SUVs y utilitarios</strong>. Mantenemos el trato cercano y responsable que nos caracteriza hace más de tres décadas, combinándolo con la agilidad administrativa y comercial que exigen hoy las empresas y clientes particulares.
-          </p>
-          <p>
-            Acompañamos el desarrollo productivo de la provincia con un fuerte foco en la provisión de chapa, carrocería, ópticas, refrigeración y equipamiento para <strong class="text-[#111111]">camionetas 4x4 y flotas de trabajo</strong> que operan bajo las condiciones más exigentes, respondiendo con seriedad, stock y respaldo local a contratistas, talleres, empresas vinculadas a la actividad minera y conductores de toda la provincia.
-          </p>
-        </div>
+          <div class="space-y-5 text-base sm:text-lg text-neutral-700 leading-relaxed">
+            <p>
+              <strong class="text-[#111111]">AUTOCHAPA MORALES</strong> fue fundada en el año <strong class="text-[#111111]">1992 por Carlos Morales</strong>, luego de décadas de trayectoria como reconocido tallerista de la provincia de San Juan. Esa experiencia directa en el oficio marcó desde el primer día nuestro criterio técnico: conocer cada vehículo en detalle para ofrecer soluciones precisas, confiables y duraderas.
+            </p>
+            <p>
+              Actualmente somos una <strong class="text-[#111111]">empresa netamente familiar</strong>, arraigada en San Juan y dedicada a la comercialización de <strong class="text-[#111111]">autopartes nuevas, tanto nacionales como importadas, para todo tipo de vehículos: autos, camionetas, SUVs y utilitarios</strong>. Mantenemos el trato cercano y responsable que nos caracteriza hace más de tres décadas, combinándolo con la agilidad administrativa y comercial que exigen hoy las empresas y clientes particulares.
+            </p>
+            <p>
+              Acompañamos el desarrollo productivo de la provincia con un fuerte foco en la provisión de chapa, carrocería, ópticas, refrigeración y equipamiento para <strong class="text-[#111111]">camionetas 4x4 y flotas de trabajo</strong> que operan bajo las condiciones más exigentes, respondiendo con seriedad, stock y respaldo local a contratistas, talleres, empresas vinculadas a la actividad minera y conductores de toda la provincia.
+            </p>
+          </div>
 
-        <div class="mt-10 pt-6 border-t border-neutral-200 flex flex-wrap gap-3">
-          <button type="button" onclick="showSection('premios')" class="px-5 py-3 rounded-lg bg-[#111111] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition">
-            Ver Premios y Reconocimientos
-          </button>
-          <button type="button" onclick="showSection('catalogo')" class="px-5 py-3 rounded-lg border-2 border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white text-xs font-bold uppercase tracking-wider transition">
-            Ir al Catálogo
-          </button>
+          <div class="mt-9 pt-6 border-t border-neutral-200/70 flex flex-wrap gap-3">
+            <button type="button" onclick="showSection('premios')" class="px-5 py-3 rounded-xl liquid-btn-red text-white text-xs font-bold uppercase tracking-wider transition">
+              Ver Premios y Reconocimientos
+            </button>
+            <button type="button" onclick="showSection('catalogo')" class="px-5 py-3 rounded-xl liquid-btn-glass text-[#111111] text-xs font-bold uppercase tracking-wider transition">
+              Ir al Catálogo
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 3. PREMIOS Y RECONOCIMIENTOS -->
-    <section id="premios" class="page-section hidden bg-[#F7F7F7] py-12 sm:py-16 lg:py-20 min-h-[70vh]">
+    <section id="premios" class="page-section hidden py-10 sm:py-14 lg:py-18 min-h-[70vh]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-10">
           <span class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Trayectoria Validada</span>
@@ -271,25 +357,25 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="bg-white rounded-xl border border-neutral-200 border-t-4 border-t-[#D91414] p-6 shadow-sm">
+          <div class="liquid-card rounded-2xl border-t-4 border-t-[#D91414] p-6">
             <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">2023</div>
             <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1">Mercurio de Oro</h3>
             <p class="text-sm text-neutral-600 mt-2">Reconocimiento a la excelencia comercial, trayectoria y prestigio empresario en el rubro automotor.</p>
           </div>
 
-          <div class="bg-white rounded-xl border border-neutral-200 border-t-4 border-t-[#111111] p-6 shadow-sm">
+          <div class="liquid-card rounded-2xl border-t-4 border-t-[#111111] p-6">
             <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">2024</div>
             <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1">Premio Mercedario</h3>
             <p class="text-sm text-neutral-600 mt-2">Distinción al liderazgo empresarial y al aporte sostenido al comercio y la industria de San Juan.</p>
           </div>
 
-          <div class="bg-white rounded-xl border border-neutral-200 border-t-4 border-t-[#D91414] p-6 shadow-sm">
+          <div class="liquid-card rounded-2xl border-t-4 border-t-[#D91414] p-6">
             <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">2026</div>
             <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1">Premio Mercedario</h3>
             <p class="text-sm text-neutral-600 mt-2">Nueva distinción por continuidad, calidad de atención y consolidación como referente regional.</p>
           </div>
 
-          <div class="bg-white rounded-xl border border-neutral-200 border-t-4 border-t-[#111111] p-6 shadow-sm">
+          <div class="liquid-card rounded-2xl border-t-4 border-t-[#111111] p-6">
             <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">2026</div>
             <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1">Mérito Empresarial</h3>
             <p class="text-sm text-neutral-600 mt-2">Galardón al desempeño institucional, solvencia y vocación de servicio en el ámbito nacional.</p>
@@ -299,7 +385,7 @@
     </section>
 
     <!-- 4. CATÁLOGO (7 CATEGORÍAS) -->
-    <section id="catalogo" class="page-section hidden bg-white py-12 sm:py-16 lg:py-20">
+    <section id="catalogo" class="page-section hidden py-10 sm:py-14 lg:py-18">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mb-10">
           <span class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Repuestos Nuevos Nacionales e Importados</span>
@@ -309,8 +395,8 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <!-- 1. Paragolpes -->
-          <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
-            <div class="h-48 bg-white border-b border-neutral-100 p-4 flex items-center justify-center overflow-hidden">
+          <div class="group liquid-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-48 bg-white/95 border-b border-white/80 p-4 flex items-center justify-center overflow-hidden">
               <img src="./paragolpe.jpg" alt="Paragolpes" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
             </div>
             <div class="p-6 flex-1">
@@ -320,8 +406,8 @@
           </div>
 
           <!-- 2. Repuestos de Carrocería -->
-          <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
-            <div class="h-48 bg-white border-b border-neutral-100 p-4 flex items-center justify-center overflow-hidden">
+          <div class="group liquid-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-48 bg-white/95 border-b border-white/80 p-4 flex items-center justify-center overflow-hidden">
               <img src="./guardabarro.jpg" alt="Repuestos de Carrocería" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
             </div>
             <div class="p-6 flex-1">
@@ -331,8 +417,8 @@
           </div>
 
           <!-- 3. Espejos Retrovisores -->
-          <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
-            <div class="h-48 bg-white border-b border-neutral-100 p-4 flex items-center justify-center overflow-hidden">
+          <div class="group liquid-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-48 bg-white/95 border-b border-white/80 p-4 flex items-center justify-center overflow-hidden">
               <img src="./espejo.jpg" alt="Espejos Retrovisores" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
             </div>
             <div class="p-6 flex-1">
@@ -342,8 +428,8 @@
           </div>
 
           <!-- 4. Ópticas y Faros -->
-          <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
-            <div class="h-48 bg-white border-b border-neutral-100 p-4 flex items-center justify-center overflow-hidden">
+          <div class="group liquid-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-48 bg-white/95 border-b border-white/80 p-4 flex items-center justify-center overflow-hidden">
               <img src="./optica.jpg" alt="Ópticas y Faros" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
             </div>
             <div class="p-6 flex-1">
@@ -353,8 +439,8 @@
           </div>
 
           <!-- 5. Sistemas de Refrigeración -->
-          <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
-            <div class="h-48 bg-white border-b border-neutral-100 p-4 flex items-center justify-center overflow-hidden">
+          <div class="group liquid-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-48 bg-white/95 border-b border-white/80 p-4 flex items-center justify-center overflow-hidden">
               <img src="./radiador.jpg" alt="Sistemas de Refrigeración" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
             </div>
             <div class="p-6 flex-1">
@@ -364,8 +450,8 @@
           </div>
 
           <!-- 6. Equipamiento 4x4 y Seguridad Minera -->
-          <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
-            <div class="h-48 bg-white border-b border-neutral-100 p-4 flex items-center justify-center overflow-hidden">
+          <div class="group liquid-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-48 bg-white/95 border-b border-white/80 p-4 flex items-center justify-center overflow-hidden">
               <img src="./jaula.jpg" alt="Equipamiento 4x4 y Seguridad Minera" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
             </div>
             <div class="p-6 flex-1">
@@ -375,8 +461,8 @@
           </div>
 
           <!-- 7. Refrigerantes, Anticongelantes y Aditivos -->
-          <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
-            <div class="h-48 bg-white border-b border-neutral-100 p-4 flex items-center justify-center overflow-hidden">
+          <div class="group liquid-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-48 bg-white/95 border-b border-white/80 p-4 flex items-center justify-center overflow-hidden">
               <img src="./refrigerante.jpg" alt="Refrigerantes, Anticongelantes y Aditivos" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
             </div>
             <div class="p-6 flex-1">
@@ -387,7 +473,7 @@
         </div>
 
         <div class="mt-10 text-center">
-          <button type="button" onclick="showSection('cotizar')" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-[#D91414] hover:bg-[#B30E0E] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition">
+          <button type="button" onclick="showSection('cotizar')" class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl liquid-btn-red text-white text-xs font-bold uppercase tracking-wider transition">
             Solicitar Cotización de Repuestos
           </button>
         </div>
@@ -395,7 +481,7 @@
     </section>
 
     <!-- 5. COTIZAR -->
-    <section id="cotizar" class="page-section hidden bg-[#F7F7F7] py-12 sm:py-16 lg:py-20 min-h-[70vh]">
+    <section id="cotizar" class="page-section hidden py-10 sm:py-14 lg:py-18 min-h-[70vh]">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-8">
           <span class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Atención Prioritaria</span>
@@ -403,39 +489,39 @@
           <p class="text-neutral-600 mt-2">Cotizá repuestos para tu flota de camionetas o para cualquier auto o utilitario. Enviá tu consulta directo a nuestro WhatsApp o correo oficial.</p>
         </div>
 
-        <div class="bg-white rounded-2xl border-2 border-[#111111] p-6 sm:p-8 shadow-md space-y-5">
+        <div class="liquid-card rounded-3xl p-6 sm:p-8 space-y-5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="q-empresa" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Empresa / Cliente *</label>
-              <input id="q-empresa" type="text" placeholder="Ej: Servicios Mineros SRL o Particular" class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 focus:border-[#111111] focus:outline-none text-sm">
+              <input id="q-empresa" type="text" placeholder="Ej: Servicios Mineros SRL o Particular" class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-neutral-300/80 focus:border-[#111111] focus:bg-white focus:outline-none text-sm transition">
             </div>
             <div>
               <label for="q-contacto" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Nombre y Cargo *</label>
-              <input id="q-contacto" type="text" placeholder="Ej: Juan Pérez - Jefe de Flota" class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 focus:border-[#111111] focus:outline-none text-sm">
+              <input id="q-contacto" type="text" placeholder="Ej: Juan Pérez - Jefe de Flota" class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-neutral-300/80 focus:border-[#111111] focus:bg-white focus:outline-none text-sm transition">
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="q-vehiculo" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Vehículo / Modelo / Año</label>
-              <input id="q-vehiculo" type="text" placeholder="Ej: Toyota Hilux 2023 / Cronos 2022" class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 focus:border-[#111111] focus:outline-none text-sm">
+              <input id="q-vehiculo" type="text" placeholder="Ej: Toyota Hilux 2023 / Cronos 2022" class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-neutral-300/80 focus:border-[#111111] focus:bg-white focus:outline-none text-sm transition">
             </div>
             <div>
               <label for="q-chasis" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">N.º de Chasis / VIN (Opcional)</label>
-              <input id="q-chasis" type="text" placeholder="Para precisión exacta de pieza" class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 focus:border-[#111111] focus:outline-none text-sm">
+              <input id="q-chasis" type="text" placeholder="Para precisión exacta de pieza" class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-neutral-300/80 focus:border-[#111111] focus:bg-white focus:outline-none text-sm transition">
             </div>
           </div>
 
           <div>
             <label for="q-notas" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Repuestos que necesitás cotizar</label>
-            <textarea id="q-notas" rows="4" placeholder="Indicá las piezas, lado (izquierdo/derecho), cantidades o dirección de entrega en taller..." class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 focus:border-[#111111] focus:outline-none text-sm"></textarea>
+            <textarea id="q-notas" rows="4" placeholder="Indicá las piezas, lado (izquierdo/derecho), cantidades o dirección de entrega en taller..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-neutral-300/80 focus:border-[#111111] focus:bg-white focus:outline-none text-sm transition"></textarea>
           </div>
 
           <div class="pt-2 flex flex-col sm:flex-row gap-3">
-            <button type="button" onclick="sendWhatsAppQuote()" class="flex-1 py-3.5 px-5 rounded-lg bg-[#D91414] hover:bg-[#B30E0E] text-white text-xs font-bold uppercase tracking-wider transition">
+            <button type="button" onclick="sendWhatsAppQuote()" class="flex-1 py-3.5 px-5 rounded-xl liquid-btn-red text-white text-xs font-bold uppercase tracking-wider transition">
               Enviar por WhatsApp Corporativo
             </button>
-            <button type="button" onclick="sendEmailQuote()" class="flex-1 py-3.5 px-5 rounded-lg bg-[#111111] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition">
+            <button type="button" onclick="sendEmailQuote()" class="flex-1 py-3.5 px-5 rounded-xl bg-[#111111] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider shadow-md transition">
               Enviar por Email
             </button>
           </div>
@@ -444,7 +530,7 @@
     </section>
 
     <!-- 6. CONTACTO -->
-    <section id="contacto" class="page-section hidden bg-white py-12 sm:py-16 lg:py-20 min-h-[70vh]">
+    <section id="contacto" class="page-section hidden py-10 sm:py-14 lg:py-18 min-h-[70vh]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-10">
           <span class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Canales Directos</span>
@@ -453,13 +539,13 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="p-6 rounded-xl border border-neutral-200 bg-[#F7F7F7]">
+          <div class="liquid-card p-6 rounded-2xl">
             <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Casa Central</div>
             <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1">Av. Rioja Norte 546</h3>
             <p class="text-sm text-neutral-600 mt-1">San Juan Capital, Provincia de San Juan, Argentina.</p>
           </div>
 
-          <div class="p-6 rounded-xl border border-neutral-200 bg-[#F7F7F7]">
+          <div class="liquid-card p-6 rounded-2xl">
             <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">WhatsApp Corporativo</div>
             <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1">
               <a href="https://wa.me/5492645037769" target="_blank" rel="noopener" class="hover:text-[#D91414] transition">264 503-7769</a>
@@ -467,7 +553,7 @@
             <p class="text-sm text-neutral-600 mt-1">Cotizaciones en el día para empresas, flotas, talleres y particulares.</p>
           </div>
 
-          <div class="p-6 rounded-xl border border-neutral-200 bg-[#F7F7F7]">
+          <div class="liquid-card p-6 rounded-2xl">
             <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Correo Institucional</div>
             <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1 break-all">
               <a href="mailto:autochapamorales@gmail.com" class="hover:text-[#D91414] transition">autochapamorales@gmail.com</a>
@@ -481,10 +567,10 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-[#111111] text-white py-10 border-t-4 border-[#D91414]">
+  <footer class="bg-[#111111]/95 backdrop-blur-md text-white py-10 border-t-4 border-[#D91414] mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="flex items-center gap-4">
-        <div class="bg-white p-2 rounded-lg shrink-0">
+        <div class="bg-white p-2 rounded-xl shrink-0">
           <img src="./logo.png" alt="Logo AUTOCHAPA MORALES" class="h-11 w-auto object-contain">
         </div>
         <div>
@@ -501,13 +587,13 @@
     </div>
   </footer>
 
-  <!-- ==================== BOTÓN FLOTANTE WHATSAPP (SIEMPRE PRESENTE) ==================== -->
+  <!-- ==================== BOTÓN FLOTANTE WHATSAPP (LIQUID GLASS, SIEMPRE PRESENTE) ==================== -->
   <a
     href="https://wa.me/5492645037769?text=Hola%20AUTOCHAPA%20MORALES%2C%20quisiera%20consultar%20por%20repuestos."
     target="_blank"
     rel="noopener"
     aria-label="Contactar por WhatsApp al 264 503-7769"
-    class="no-print fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs uppercase tracking-wider shadow-xl hover:scale-105 transition"
+    class="no-print liquid-wsp fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 px-4 py-3.5 rounded-full text-white font-bold text-xs uppercase tracking-wider hover:scale-105 transition"
   >
     <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
@@ -516,15 +602,15 @@
   </a>
 
   <!-- ==================== MODAL CARPETA DE PROVEEDOR (A4 IMPRIMIBLE) ==================== -->
-  <div id="dossier-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
-    <div class="max-w-4xl mx-auto my-4 bg-white rounded-2xl shadow-2xl overflow-hidden">
+  <div id="dossier-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-md overflow-y-auto p-4 sm:p-6">
+    <div class="max-w-4xl mx-auto my-4 bg-white rounded-3xl shadow-2xl overflow-hidden border border-white/60">
       <div class="no-print flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-[#111111] text-white">
         <div class="text-sm font-bold uppercase tracking-wider">Carpeta de Proveedor Corporativo (Editable)</div>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-lg bg-[#D91414] hover:bg-[#B30E0E] text-white text-xs font-bold uppercase tracking-wider transition">
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-[#D91414] hover:bg-[#B30E0E] text-white text-xs font-bold uppercase tracking-wider transition">
             Imprimir / Guardar PDF
           </button>
-          <button type="button" onclick="closeDossier()" class="px-3.5 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-bold uppercase tracking-wider transition">
+          <button type="button" onclick="closeDossier()" class="px-3.5 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-bold uppercase tracking-wider transition">
             Cerrar
           </button>
         </div>
@@ -610,20 +696,18 @@
     function showSection(sectionId) {
       if (!VALID_SECTIONS.includes(sectionId)) sectionId = 'inicio';
 
-      // Ocultar todas las secciones y mostrar solo la elegida
       document.querySelectorAll('.page-section').forEach(sec => {
         sec.classList.toggle('hidden', sec.id !== sectionId);
       });
 
-      // Resaltar el botón activo en la navbar (desktop y móvil)
       document.querySelectorAll('.nav-link').forEach(btn => {
         const isActive = btn.dataset.nav === sectionId;
         if (isActive) {
-          btn.classList.add('bg-[#111111]', 'text-white');
-          btn.classList.remove('text-neutral-700', 'hover:text-[#D91414]', 'hover:bg-neutral-100');
+          btn.classList.add('bg-[#111111]', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-neutral-700', 'hover:text-[#D91414]', 'hover:bg-white/70');
         } else {
-          btn.classList.remove('bg-[#111111]', 'text-white');
-          btn.classList.add('text-neutral-700', 'hover:text-[#D91414]', 'hover:bg-neutral-100');
+          btn.classList.remove('bg-[#111111]', 'text-white', 'shadow-sm');
+          btn.classList.add('text-neutral-700', 'hover:text-[#D91414]', 'hover:bg-white/70');
         }
       });
 
@@ -697,7 +781,6 @@
       if (e.key === 'Escape') closeDossier();
     });
 
-    // Cargar sección inicial (soporta enlaces directos con #catalogo, #contacto, etc.)
     const initialHash = window.location.hash.replace('#', '');
     showSection(VALID_SECTIONS.includes(initialHash) ? initialHash : 'inicio');
   </script>
