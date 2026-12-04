@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -47,6 +47,15 @@
       font-family: 'Barlow', sans-serif;
     }
 
+    /* Animación suave al cambiar de vista */
+    .page-section {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     /* Estilos de impresión A4 para la Carpeta de Proveedor */
     @media print {
       body * {
@@ -77,230 +86,620 @@
     }
   </style>
 </head>
-<body class="bg-white text-[#111111] antialiased selection:bg-[#D91414] selection:text-white">
+<body class="min-h-screen flex flex-col bg-white text-[#111111] antialiased selection:bg-[#D91414] selection:text-white">
 
-  <!-- ==================== NAVBAR ==================== -->
+  <!-- ==================== NAVBAR RESPONSIVE ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-neutral-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <!-- Marca -->
-      <a href="#inicio" class="flex items-center gap-3 shrink-0">
-        <img src="./logo.png" alt="Logo AUTOCHAPA MORALES" class="h-12 w-auto object-contain">
+      <!-- Marca (vuelve a Inicio) -->
+      <button type="button" onclick="showSection('inicio')" class="flex items-center gap-3 shrink-0 text-left">
+        <img src="./logo.png" alt="Logo AUTOCHAPA MORALES" class="h-11 sm:h-12 w-auto object-contain">
         <div class="hidden sm:block leading-tight">
           <div class="font-display font-extrabold text-lg tracking-tight text-[#111111]">AUTOCHAPA MORALES</div>
           <div class="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Camionetas · Flotas · Todo Vehículo</div>
         </div>
-      </a>
+      </button>
 
       <!-- Navegación Desktop -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-neutral-700">
-        <a href="#sobre-nosotros" class="hover:text-[#D91414] transition whitespace-nowrap">Sobre Nosotros</a>
-        <a href="#premios" class="hover:text-[#D91414] transition whitespace-nowrap">Premios</a>
-        <a href="#catalogo" class="hover:text-[#D91414] transition whitespace-nowrap">Catálogo</a>
-        <a href="#cotizar" class="hover:text-[#D91414] transition whitespace-nowrap">Cotizar</a>
-        <a href="#contacto" class="hover:text-[#D91414] transition whitespace-nowrap">Contacto</a>
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Navegación principal">
+        <button type="button" data-nav="inicio" onclick="showSection('inicio')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Inicio</button>
+        <button type="button" data-nav="sobre-nosotros" onclick="showSection('sobre-nosotros')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Sobre Nosotros</button>
+        <button type="button" data-nav="premios" onclick="showSection('premios')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Premios</button>
+        <button type="button" data-nav="catalogo" onclick="showSection('catalogo')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Catálogo</button>
+        <button type="button" data-nav="cotizar" onclick="showSection('cotizar')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Cotizar</button>
+        <button type="button" data-nav="contacto" onclick="showSection('contacto')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">Contacto</button>
       </nav>
 
-      <!-- Acciones -->
+      <!-- Acciones Desktop + Botón Menú Móvil -->
       <div class="flex items-center gap-2.5 shrink-0">
         <button type="button" onclick="openDossier()" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border-2 border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white text-xs font-bold uppercase tracking-wider transition whitespace-nowrap">
           Carpeta Proveedor
         </button>
 
-        <a href="https://wa.me/5492645037769?text=Hola%20AUTOCHAPA%20MORALES%2C%20me%20contacto%20para%20solicitar%20una%20cotizaci%C3%B3n%20de%20repuestos." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#D91414] hover:bg-[#B30E0E] text-white text-xs font-bold uppercase tracking-wider transition whitespace-nowrap">
-          <span>WhatsApp</span>
-        </a>
+        <!-- Botón Hamburguesa (Móvil / Tablet) -->
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg border border-neutral-300 text-[#111111] hover:bg-neutral-100 transition" aria-label="Abrir menú" aria-expanded="false">
+          <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-neutral-200 px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+      <button type="button" data-nav="inicio" onclick="showSection('inicio')" class="nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition">Inicio</button>
+      <button type="button" data-nav="sobre-nosotros" onclick="showSection('sobre-nosotros')" class="nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition">Sobre Nosotros</button>
+      <button type="button" data-nav="premios" onclick="showSection('premios')" class="nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition">Premios</button>
+      <button type="button" data-nav="catalogo" onclick="showSection('catalogo')" class="nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition">Catálogo</button>
+      <button type="button" data-nav="cotizar" onclick="showSection('cotizar')" class="nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition">Cotizar</button>
+      <button type="button" data-nav="contacto" onclick="showSection('contacto')" class="nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition">Contacto</button>
+      <div class="pt-2 mt-2 border-t border-neutral-200">
+        <button type="button" onclick="openDossier(); closeMobileMenu();" class="w-full py-2.5 px-4 rounded-lg border-2 border-[#111111] text-[#111111] text-xs font-bold uppercase tracking-wider">
+          Ver Carpeta de Proveedor
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== HERO ==================== -->
-  <section id="inicio" class="bg-white border-b border-neutral-200 py-14 lg:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+  <!-- ==================== CONTENIDO PRINCIPAL (VISTAS SEPARADAS) ==================== -->
+  <main class="flex-1">
 
-        <!-- Columna Izquierda -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111111] text-white text-[11px] font-bold uppercase tracking-widest">
-            <span class="w-2 h-2 rounded-full bg-[#D91414]"></span>
-            Proveedor Local San Juan · Camionetas 4x4 &amp; Todo Tipo de Vehículos
+    <!-- 1. INICIO -->
+    <section id="inicio" class="page-section bg-white py-12 sm:py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Columna Izquierda -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111111] text-white text-[11px] font-bold uppercase tracking-widest">
+              <span class="w-2 h-2 rounded-full bg-[#D91414]"></span>
+              Proveedor Local San Juan · Camionetas 4x4 &amp; Todo Tipo de Vehículos
+            </div>
+
+            <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.03] tracking-tight text-[#111111] uppercase">
+              Repuestos y Equipamiento para <span class="text-[#D91414]">Camionetas y Flotas Mineras</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-neutral-600 max-w-2xl leading-relaxed">
+              Especialistas en abastecer a contratistas mineros, empresas de <em class="italic">rent a car</em>, logística y talleres en San Juan con chapa, carrocería, ópticas y equipamiento 4x4 para <strong class="text-[#111111]">Toyota Hilux, Ford Ranger, VW Amarok</strong> y otras pick-ups. Además, contamos con <strong class="text-[#111111]">repuestos nuevos nacionales e importados para todos los vehículos: autos, camionetas, SUVs y utilitarios</strong>.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" onclick="showSection('catalogo')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#D91414] hover:bg-[#B30E0E] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition">
+                Ver Catálogo
+              </button>
+              <button type="button" onclick="showSection('cotizar')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg border-2 border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white text-xs font-bold uppercase tracking-wider transition">
+                Solicitar Cotización
+              </button>
+              <button type="button" onclick="openDossier()" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-[#F7F7F7] hover:bg-neutral-200 text-[#111111] text-xs font-bold uppercase tracking-wider transition">
+                Carpeta de Proveedor
+              </button>
+            </div>
           </div>
 
-          <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.03] tracking-tight text-[#111111] uppercase">
-            Repuestos y Equipamiento para <span class="text-[#D91414]">Camionetas y Flotas Mineras</span>
-          </h1>
+          <!-- Columna Derecha: Tarjeta Institucional con Foto del Frente -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-2xl border-2 border-[#111111] border-t-[6px] border-t-[#D91414] shadow-xl overflow-hidden">
+              <div class="flex items-center justify-between px-6 py-3 bg-[#F7F7F7] border-b border-[#E5E7EB]">
+                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#111111]">
+                  <span class="w-2 h-2 rounded-full bg-[#D91414]"></span>
+                  Desde 1992 · San Juan
+                </span>
+                <span class="px-2.5 py-0.5 rounded-md bg-[#111111] text-white text-[10px] font-bold uppercase tracking-widest">
+                  Respaldo B2B
+                </span>
+              </div>
 
-          <p class="text-base sm:text-lg text-neutral-600 max-w-2xl leading-relaxed">
-            Especialistas en abastecer a contratistas mineros, empresas de <em class="italic">rent a car</em>, logística y talleres en San Juan con chapa, carrocería, ópticas y equipamiento 4x4 para <strong class="text-[#111111]">Toyota Hilux, Ford Ranger, VW Amarok</strong> y otras pick-ups. Además, contamos con <strong class="text-[#111111]">repuestos nuevos nacionales e importados para todos los vehículos: autos, camionetas, SUVs y utilitarios</strong>.
+              <!-- Foto del frente del negocio -->
+              <div class="w-full h-56 sm:h-64 overflow-hidden border-b border-[#E5E7EB] bg-neutral-100">
+                <img
+                  src="./frente.jpeg"
+                  alt="Frente de AutoChapa Morales en Av. Rioja Norte 546, San Juan"
+                  class="w-full h-full object-cover object-center"
+                >
+              </div>
+
+              <!-- Datos clave -->
+              <div class="p-6 bg-white space-y-3.5">
+                <div class="flex items-center gap-3 text-sm">
+                  <span class="w-6 h-6 rounded-full bg-red-50 text-[#D91414] flex items-center justify-center font-bold shrink-0">✓</span>
+                  <p class="text-neutral-700"><strong class="text-[#111111]">Foco en camionetas 4x4</strong> y repuestos para autos, SUVs y utilitarios.</p>
+                </div>
+                <div class="flex items-center gap-3 text-sm">
+                  <span class="w-6 h-6 rounded-full bg-red-50 text-[#D91414] flex items-center justify-center font-bold shrink-0">✓</span>
+                  <p class="text-neutral-700"><strong class="text-[#111111]">Respuesta en el día</strong> por WhatsApp Corporativo y Email.</p>
+                </div>
+                <div class="flex items-center gap-3 text-sm">
+                  <span class="w-6 h-6 rounded-full bg-red-50 text-[#D91414] flex items-center justify-center font-bold shrink-0">✓</span>
+                  <p class="text-neutral-700"><strong class="text-[#111111]">Facturación A</strong> y autopartes nuevas nacionales e importadas.</p>
+                </div>
+
+                <div class="pt-3 mt-3 border-t border-neutral-200 flex items-center justify-between text-xs text-neutral-500">
+                  <span>Av. Rioja Norte 546, San Juan Capital</span>
+                  <a href="https://wa.me/5492645037769" target="_blank" rel="noopener" class="font-bold text-[#D91414] hover:underline">264 503-7769</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SOBRE NOSOTROS -->
+    <section id="sobre-nosotros" class="page-section hidden bg-white py-12 sm:py-16 lg:py-20">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Nuestra Historia</span>
+          <h2 class="font-display font-black text-3xl sm:text-4xl text-[#111111] uppercase mt-1">Sobre Nosotros</h2>
+          <div class="w-16 h-1 bg-[#D91414] mt-3"></div>
+        </div>
+
+        <div class="space-y-5 text-base sm:text-lg text-neutral-700 leading-relaxed">
+          <p>
+            <strong class="text-[#111111]">AUTOCHAPA MORALES</strong> fue fundada en el año <strong class="text-[#111111]">1992 por Carlos Morales</strong>, luego de décadas de trayectoria como reconocido tallerista de la provincia de San Juan. Esa experiencia directa en el oficio marcó desde el primer día nuestro criterio técnico: conocer cada vehículo en detalle para ofrecer soluciones precisas, confiables y duraderas.
           </p>
+          <p>
+            Actualmente somos una <strong class="text-[#111111]">empresa netamente familiar</strong>, arraigada en San Juan y dedicada a la comercialización de <strong class="text-[#111111]">autopartes nuevas, tanto nacionales como importadas, para todo tipo de vehículos: autos, camionetas, SUVs y utilitarios</strong>. Mantenemos el trato cercano y responsable que nos caracteriza hace más de tres décadas, combinándolo con la agilidad administrativa y comercial que exigen hoy las empresas y clientes particulares.
+          </p>
+          <p>
+            Acompañamos el desarrollo productivo de la provincia con un fuerte foco en la provisión de chapa, carrocería, ópticas, refrigeración y equipamiento para <strong class="text-[#111111]">camionetas 4x4 y flotas de trabajo</strong> que operan bajo las condiciones más exigentes, respondiendo con seriedad, stock y respaldo local a contratistas, talleres, empresas vinculadas a la actividad minera y conductores de toda la provincia.
+          </p>
+        </div>
 
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="#cotizar" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#D91414] hover:bg-[#B30E0E] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition">
-              Cotizar Repuestos
-            </a>
-            <button type="button" onclick="openDossier()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg border-2 border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white text-xs font-bold uppercase tracking-wider transition">
-              Ver Carpeta de Proveedor
+        <div class="mt-10 pt-6 border-t border-neutral-200 flex flex-wrap gap-3">
+          <button type="button" onclick="showSection('premios')" class="px-5 py-3 rounded-lg bg-[#111111] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition">
+            Ver Premios y Reconocimientos
+          </button>
+          <button type="button" onclick="showSection('catalogo')" class="px-5 py-3 rounded-lg border-2 border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white text-xs font-bold uppercase tracking-wider transition">
+            Ir al Catálogo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PREMIOS Y RECONOCIMIENTOS -->
+    <section id="premios" class="page-section hidden bg-[#F7F7F7] py-12 sm:py-16 lg:py-20 min-h-[70vh]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Trayectoria Validada</span>
+          <h2 class="font-display font-black text-3xl sm:text-4xl text-[#111111] uppercase mt-1">Premios y Reconocimientos</h2>
+          <p class="text-neutral-600 mt-2">Distinciones del ámbito provincial y nacional que respaldan nuestro compromiso comercial y la confianza de nuestros clientes.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white rounded-xl border border-neutral-200 border-t-4 border-t-[#D91414] p-6 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">2023</div>
+            <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1">Mercurio de Oro</h3>
+            <p class="text-sm text-neutral-600 mt-2">Reconocimiento a la excelencia comercial, trayectoria y prestigio empresario en el rubro automotor.</p>
+          </div>
+
+          <div class="bg-white rounded-xl border border-neutral-200 border-t-4 border-t-[#111111] p-6 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">2024</div>
+            <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1">Premio Mercedario</h3>
+            <p class="text-sm text-neutral-600 mt-2">Distinción al liderazgo empresarial y al aporte sostenido al comercio y la industria de San Juan.</p>
+          </div>
+
+          <div class="bg-white rounded-xl border border-neutral-200 border-t-4 border-t-[#D91414] p-6 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">2026</div>
+            <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1">Premio Mercedario</h3>
+            <p class="text-sm text-neutral-600 mt-2">Nueva distinción por continuidad, calidad de atención y consolidación como referente regional.</p>
+          </div>
+
+          <div class="bg-white rounded-xl border border-neutral-200 border-t-4 border-t-[#111111] p-6 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">2026</div>
+            <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1">Mérito Empresarial</h3>
+            <p class="text-sm text-neutral-600 mt-2">Galardón al desempeño institucional, solvencia y vocación de servicio en el ámbito nacional.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CATÁLOGO (7 CATEGORÍAS) -->
+    <section id="catalogo" class="page-section hidden bg-white py-12 sm:py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Repuestos Nuevos Nacionales e Importados</span>
+          <h2 class="font-display font-black text-3xl sm:text-4xl text-[#111111] uppercase mt-1">Catálogo para Camionetas y Todo Tipo de Vehículos</h2>
+          <p class="text-neutral-600 mt-2">Contamos con stock especializado para <strong>camionetas 4x4 y flotas mineras</strong>, además de una amplia línea de repuestos nuevos para <strong>autos, SUVs y utilitarios de todas las marcas</strong>.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 1. Paragolpes -->
+          <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
+            <div class="h-48 bg-white border-b border-neutral-100 p-4 flex items-center justify-center overflow-hidden">
+              <img src="./paragolpe.jpg" alt="Paragolpes" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
+            </div>
+            <div class="p-6 flex-1">
+              <h3 class="font-display font-extrabold text-xl text-[#111111] leading-snug">Paragolpes</h3>
+              <p class="text-sm text-neutral-600 mt-2 leading-relaxed">Paragolpes delanteros y traseros —cromados, pintables y estándar— con fuerte foco en camionetas 4x4 de trabajo y disponibilidad para autos y utilitarios de todas las marcas.</p>
+            </div>
+          </div>
+
+          <!-- 2. Repuestos de Carrocería -->
+          <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
+            <div class="h-48 bg-white border-b border-neutral-100 p-4 flex items-center justify-center overflow-hidden">
+              <img src="./guardabarro.jpg" alt="Repuestos de Carrocería" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
+            </div>
+            <div class="p-6 flex-1">
+              <h3 class="font-display font-extrabold text-xl text-[#111111] leading-snug">Repuestos de Carrocería</h3>
+              <p class="text-sm text-neutral-600 mt-2 leading-relaxed">Capots, guardabarros, frentes, paneles y piezas estructurales de chapa nuevas (nacionales e importadas) para camionetas de flota, autos particulares y utilitarios.</p>
+            </div>
+          </div>
+
+          <!-- 3. Espejos Retrovisores -->
+          <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
+            <div class="h-48 bg-white border-b border-neutral-100 p-4 flex items-center justify-center overflow-hidden">
+              <img src="./espejo.jpg" alt="Espejos Retrovisores" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
+            </div>
+            <div class="p-6 flex-1">
+              <h3 class="font-display font-extrabold text-xl text-[#111111] leading-snug">Espejos Retrovisores</h3>
+              <p class="text-sm text-neutral-600 mt-2 leading-relaxed">Espejos completos (manuales, eléctricos, cromados y con luz de giro), carcasas y cristales de recambio para pick-ups en ruta o yacimiento, y para todo tipo de vehículos.</p>
+            </div>
+          </div>
+
+          <!-- 4. Ópticas y Faros -->
+          <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
+            <div class="h-48 bg-white border-b border-neutral-100 p-4 flex items-center justify-center overflow-hidden">
+              <img src="./optica.jpg" alt="Ópticas y Faros" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
+            </div>
+            <div class="p-6 flex-1">
+              <h3 class="font-display font-extrabold text-xl text-[#111111] leading-snug">Ópticas y Faros</h3>
+              <p class="text-sm text-neutral-600 mt-2 leading-relaxed">Ópticas delanteras, faros traseros y auxiliares homologados para camionetas mineras, autos y utilitarios, garantizando visibilidad y seguridad vial.</p>
+            </div>
+          </div>
+
+          <!-- 5. Sistemas de Refrigeración -->
+          <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
+            <div class="h-48 bg-white border-b border-neutral-100 p-4 flex items-center justify-center overflow-hidden">
+              <img src="./radiador.jpg" alt="Sistemas de Refrigeración" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
+            </div>
+            <div class="p-6 flex-1">
+              <h3 class="font-display font-extrabold text-xl text-[#111111] leading-snug">Sistemas de Refrigeración</h3>
+              <p class="text-sm text-neutral-600 mt-2 leading-relaxed">Radiadores, electroventiladores, condensadores y componentes térmicos preparados para la exigencia de camionetas en montaña y disponibles para autos y utilitarios.</p>
+            </div>
+          </div>
+
+          <!-- 6. Equipamiento 4x4 y Seguridad Minera -->
+          <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
+            <div class="h-48 bg-white border-b border-neutral-100 p-4 flex items-center justify-center overflow-hidden">
+              <img src="./jaula.jpg" alt="Equipamiento 4x4 y Seguridad Minera" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
+            </div>
+            <div class="p-6 flex-1">
+              <h3 class="font-display font-extrabold text-xl text-[#111111] leading-snug">Equipamiento 4x4 y Seguridad Minera</h3>
+              <p class="text-sm text-neutral-600 mt-2 leading-relaxed">Cobertores de caja, lonas protectoras, jaulas antivuelco y sistemas de iluminación y señalización de seguridad para la habilitación y equipamiento de camionetas mineras.</p>
+            </div>
+          </div>
+
+          <!-- 7. Refrigerantes, Anticongelantes y Aditivos -->
+          <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
+            <div class="h-48 bg-white border-b border-neutral-100 p-4 flex items-center justify-center overflow-hidden">
+              <img src="./refrigerante.jpg" alt="Refrigerantes, Anticongelantes y Aditivos" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
+            </div>
+            <div class="p-6 flex-1">
+              <h3 class="font-display font-extrabold text-xl text-[#111111] leading-snug">Refrigerantes, Anticongelantes y Aditivos</h3>
+              <p class="text-sm text-neutral-600 mt-2 leading-relaxed">Líquido refrigerante, líquido anticongelante y aditivos para radiadores formulados para proteger motores de camionetas, autos y utilitarios ante temperaturas extremas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 text-center">
+          <button type="button" onclick="showSection('cotizar')" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-[#D91414] hover:bg-[#B30E0E] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition">
+            Solicitar Cotización de Repuestos
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COTIZAR -->
+    <section id="cotizar" class="page-section hidden bg-[#F7F7F7] py-12 sm:py-16 lg:py-20 min-h-[70vh]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Atención Prioritaria</span>
+          <h2 class="font-display font-black text-3xl sm:text-4xl text-[#111111] uppercase mt-1">Solicitar Cotización</h2>
+          <p class="text-neutral-600 mt-2">Cotizá repuestos para tu flota de camionetas o para cualquier auto o utilitario. Enviá tu consulta directo a nuestro WhatsApp o correo oficial.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border-2 border-[#111111] p-6 sm:p-8 shadow-md space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="q-empresa" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Empresa / Cliente *</label>
+              <input id="q-empresa" type="text" placeholder="Ej: Servicios Mineros SRL o Particular" class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 focus:border-[#111111] focus:outline-none text-sm">
+            </div>
+            <div>
+              <label for="q-contacto" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Nombre y Cargo *</label>
+              <input id="q-contacto" type="text" placeholder="Ej: Juan Pérez - Jefe de Flota" class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 focus:border-[#111111] focus:outline-none text-sm">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="q-vehiculo" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Vehículo / Modelo / Año</label>
+              <input id="q-vehiculo" type="text" placeholder="Ej: Toyota Hilux 2023 / Cronos 2022" class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 focus:border-[#111111] focus:outline-none text-sm">
+            </div>
+            <div>
+              <label for="q-chasis" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">N.º de Chasis / VIN (Opcional)</label>
+              <input id="q-chasis" type="text" placeholder="Para precisión exacta de pieza" class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 focus:border-[#111111] focus:outline-none text-sm">
+            </div>
+          </div>
+
+          <div>
+            <label for="q-notas" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Repuestos que necesitás cotizar</label>
+            <textarea id="q-notas" rows="4" placeholder="Indicá las piezas, lado (izquierdo/derecho), cantidades o dirección de entrega en taller..." class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 focus:border-[#111111] focus:outline-none text-sm"></textarea>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <button type="button" onclick="sendWhatsAppQuote()" class="flex-1 py-3.5 px-5 rounded-lg bg-[#D91414] hover:bg-[#B30E0E] text-white text-xs font-bold uppercase tracking-wider transition">
+              Enviar por WhatsApp Corporativo
             </button>
-            <a href="https://wa.me/5492645037769?text=Hola%20AUTOCHAPA%20MORALES%2C%20necesito%20cotizar%20repuestos." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-[#F7F7F7] hover:bg-neutral-200 text-[#111111] text-xs font-bold uppercase tracking-wider transition">
-              WhatsApp Directo
-            </a>
+            <button type="button" onclick="sendEmailQuote()" class="flex-1 py-3.5 px-5 rounded-lg bg-[#111111] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition">
+              Enviar por Email
+            </button>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Columna Derecha: Tarjeta Institucional con Foto del Frente -->
-        <div class="lg:col-span-5">
-          <div class="bg-white rounded-2xl border-2 border-[#111111] border-t-[6px] border-t-[#D91414] shadow-xl overflow-hidden">
-            <!-- Sello superior -->
-            <div class="flex items-center justify-between px-6 py-3 bg-[#F7F7F7] border-b border-[#E5E7EB]">
-              <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#111111]">
-                <span class="w-2 h-2 rounded-full bg-[#D91414]"></span>
-                Desde 1992 · San Juan
-              </span>
-              <span class="px-2.5 py-0.5 rounded-md bg-[#111111] text-white text-[10px] font-bold uppercase tracking-widest">
-                Respaldo B2B
-              </span>
-            </div>
-
-            <!-- Foto del frente del negocio -->
-            <div class="w-full h-56 sm:h-64 overflow-hidden border-b border-[#E5E7EB] bg-neutral-100">
-              <img
-                src="./frente.jpeg"
-                alt="Frente de AutoChapa Morales en Av. Rioja Norte 546, San Juan"
-                class="w-full h-full object-cover object-center"
-              >
-            </div>
-
-            <!-- Datos clave de respaldo -->
-            <div class="p-6 bg-white space-y-3.5">
-              <div class="flex items-center gap-3 text-sm">
-                <span class="w-6 h-6 rounded-full bg-red-50 text-[#D91414] flex items-center justify-center font-bold shrink-0">✓</span>
-                <p class="text-neutral-700"><strong class="text-[#111111]">Foco en camionetas 4x4</strong> y repuestos para autos, SUVs y utilitarios.</p>
-              </div>
-              <div class="flex items-center gap-3 text-sm">
-                <span class="w-6 h-6 rounded-full bg-red-50 text-[#D91414] flex items-center justify-center font-bold shrink-0">✓</span>
-                <p class="text-neutral-700"><strong class="text-[#111111]">Respuesta en el día</strong> por WhatsApp Corporativo y Email.</p>
-              </div>
-              <div class="flex items-center gap-3 text-sm">
-                <span class="w-6 h-6 rounded-full bg-red-50 text-[#D91414] flex items-center justify-center font-bold shrink-0">✓</span>
-                <p class="text-neutral-700"><strong class="text-[#111111]">Facturación A</strong> y autopartes nuevas nacionales e importadas.</p>
-              </div>
-
-              <div class="pt-3 mt-3 border-t border-neutral-200 flex items-center justify-between text-xs text-neutral-500">
-                <span>Av. Rioja Norte 546, San Juan Capital</span>
-                <a href="https://wa.me/5492645037769" target="_blank" rel="noopener" class="font-bold text-[#D91414] hover:underline">264 503-7769</a>
-              </div>
-            </div>
-          </div>
+    <!-- 6. CONTACTO -->
+    <section id="contacto" class="page-section hidden bg-white py-12 sm:py-16 lg:py-20 min-h-[70vh]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Canales Directos</span>
+          <h2 class="font-display font-black text-3xl sm:text-4xl text-[#111111] uppercase mt-1">Contacto</h2>
+          <p class="text-neutral-600 mt-2">Visitá nuestro local en San Juan Capital o comunicate directamente con nuestro equipo comercial.</p>
         </div>
 
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-xl border border-neutral-200 bg-[#F7F7F7]">
+            <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Casa Central</div>
+            <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1">Av. Rioja Norte 546</h3>
+            <p class="text-sm text-neutral-600 mt-1">San Juan Capital, Provincia de San Juan, Argentina.</p>
+          </div>
+
+          <div class="p-6 rounded-xl border border-neutral-200 bg-[#F7F7F7]">
+            <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">WhatsApp Corporativo</div>
+            <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1">
+              <a href="https://wa.me/5492645037769" target="_blank" rel="noopener" class="hover:text-[#D91414] transition">264 503-7769</a>
+            </h3>
+            <p class="text-sm text-neutral-600 mt-1">Cotizaciones en el día para empresas, flotas, talleres y particulares.</p>
+          </div>
+
+          <div class="p-6 rounded-xl border border-neutral-200 bg-[#F7F7F7]">
+            <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Correo Institucional</div>
+            <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1 break-all">
+              <a href="mailto:autochapamorales@gmail.com" class="hover:text-[#D91414] transition">autochapamorales@gmail.com</a>
+            </h3>
+            <p class="text-sm text-neutral-600 mt-1">Recepción de órdenes de compra, licitaciones y pedidos de presupuesto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#111111] text-white py-10 border-t-4 border-[#D91414]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <div class="bg-white p-2 rounded-lg shrink-0">
+          <img src="./logo.png" alt="Logo AUTOCHAPA MORALES" class="h-11 w-auto object-contain">
+        </div>
+        <div>
+          <div class="font-display font-extrabold text-xl tracking-tight">AUTOCHAPA MORALES</div>
+          <div class="text-xs text-neutral-400">Camionetas, Flotas Mineras &amp; Todo Tipo de Vehículos · San Juan desde 1992</div>
+        </div>
+      </div>
+
+      <div class="text-xs text-neutral-400 space-y-1 md:text-right">
+        <div>Av. Rioja Norte 546, San Juan Capital</div>
+        <div>WhatsApp: <a href="https://wa.me/5492645037769" target="_blank" rel="noopener" class="text-white hover:text-[#D91414]">264 503-7769</a> · Email: <a href="mailto:autochapamorales@gmail.com" class="text-white hover:text-[#D91414]">autochapamorales@gmail.com</a></div>
+        <div class="pt-1 text-neutral-500">© 2026 AUTOCHAPA MORALES. Todos los derechos reservados.</div>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <!-- ==================== SOBRE NOSOTROS (TEXTO CORRIDO) ==================== -->
-  <section id="sobre-nosotros" class="bg-white py-16 lg:py-20 border-b border-neutral-200">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-8">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Nuestra Historia</span>
-        <h2 class="font-display font-black text-3xl sm:text-4xl text-[#111111] uppercase mt-1">Sobre Nosotros</h2>
-        <div class="w-16 h-1 bg-[#D91414] mt-3"></div>
+  <!-- ==================== BOTÓN FLOTANTE WHATSAPP (SIEMPRE PRESENTE) ==================== -->
+  <a
+    href="https://wa.me/5492645037769?text=Hola%20AUTOCHAPA%20MORALES%2C%20quisiera%20consultar%20por%20repuestos."
+    target="_blank"
+    rel="noopener"
+    aria-label="Contactar por WhatsApp al 264 503-7769"
+    class="no-print fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs uppercase tracking-wider shadow-xl hover:scale-105 transition"
+  >
+    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+    <span class="hidden sm:inline">WhatsApp 264 503-7769</span>
+  </a>
+
+  <!-- ==================== MODAL CARPETA DE PROVEEDOR (A4 IMPRIMIBLE) ==================== -->
+  <div id="dossier-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+    <div class="max-w-4xl mx-auto my-4 bg-white rounded-2xl shadow-2xl overflow-hidden">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-[#111111] text-white">
+        <div class="text-sm font-bold uppercase tracking-wider">Carpeta de Proveedor Corporativo (Editable)</div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-lg bg-[#D91414] hover:bg-[#B30E0E] text-white text-xs font-bold uppercase tracking-wider transition">
+            Imprimir / Guardar PDF
+          </button>
+          <button type="button" onclick="closeDossier()" class="px-3.5 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-bold uppercase tracking-wider transition">
+            Cerrar
+          </button>
+        </div>
       </div>
 
-      <div class="space-y-5 text-base sm:text-lg text-neutral-700 leading-relaxed">
-        <p>
-          <strong class="text-[#111111]">AUTOCHAPA MORALES</strong> fue fundada en el año <strong class="text-[#111111]">1992 por Carlos Morales</strong>, luego de décadas de trayectoria como reconocido tallerista de la provincia de San Juan. Esa experiencia directa en el oficio marcó desde el primer día nuestro criterio técnico: conocer cada vehículo en detalle para ofrecer soluciones precisas, confiables y duraderas.
-        </p>
-        <p>
-          Actualmente somos una <strong class="text-[#111111]">empresa netamente familiar</strong>, arraigada en San Juan y dedicada a la comercialización de <strong class="text-[#111111]">autopartes nuevas, tanto nacionales como importadas, para todo tipo de vehículos: autos, camionetas, SUVs y utilitarios</strong>. Mantenemos el trato cercano y responsable que nos caracteriza hace más de tres décadas, combinándolo con la agilidad administrativa y comercial que exigen hoy las empresas y clientes particulares.
-        </p>
-        <p>
-          Acompañamos el desarrollo productivo de la provincia con un fuerte foco en la provisión de chapa, carrocería, ópticas, refrigeración y equipamiento para <strong class="text-[#111111]">camionetas 4x4 y flotas de trabajo</strong> que operan bajo las condiciones más exigentes, respondiendo con seriedad, stock y respaldo local a contratistas, talleres, empresas vinculadas a la actividad minera y conductores de toda la provincia.
-        </p>
+      <div id="dossier-print-area" class="p-8 sm:p-10 space-y-6 text-sm text-neutral-800 bg-white">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-[#111111]">
+          <div class="flex items-center gap-4">
+            <img src="./logo.png" alt="AUTOCHAPA MORALES" class="h-16 w-auto object-contain">
+            <div>
+              <h2 class="font-display font-black text-2xl text-[#111111] uppercase">AUTOCHAPA MORALES</h2>
+              <p class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Carpeta de Presentación · Proveedor Local San Juan</p>
+            </div>
+          </div>
+          <div class="text-xs text-neutral-600 sm:text-right">
+            <div>Av. Rioja Norte 546, San Juan Capital</div>
+            <div>WhatsApp: 264 503-7769</div>
+            <div>autochapamorales@gmail.com</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-display font-extrabold text-base uppercase text-[#111111] mb-3">1. Datos Institucionales y Fiscales</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#F7F7F7] p-4 rounded-xl border border-neutral-200">
+            <div>
+              <span class="block text-[10px] font-bold uppercase text-neutral-500">Razón Social</span>
+              <input type="text" value="AUTOCHAPA MORALES (Completar Razón Social)" class="dossier-input w-full mt-0.5 px-2 py-1 text-sm font-semibold bg-white border border-neutral-300 rounded">
+            </div>
+            <div>
+              <span class="block text-[10px] font-bold uppercase text-neutral-500">CUIT</span>
+              <input type="text" value="XX-XXXXXXXX-X (Editar CUIT)" class="dossier-input w-full mt-0.5 px-2 py-1 text-sm font-semibold bg-white border border-neutral-300 rounded">
+            </div>
+            <div>
+              <span class="block text-[10px] font-bold uppercase text-neutral-500">Condición IVA / Facturación</span>
+              <input type="text" value="Responsable Inscripto · Factura A y B" class="dossier-input w-full mt-0.5 px-2 py-1 text-sm font-semibold bg-white border border-neutral-300 rounded">
+            </div>
+            <div>
+              <span class="block text-[10px] font-bold uppercase text-neutral-500">Condiciones Comerciales</span>
+              <input type="text" value="Contado / Transferencia / Cuenta Corriente Corporativa" class="dossier-input w-full mt-0.5 px-2 py-1 text-sm font-semibold bg-white border border-neutral-300 rounded">
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-display font-extrabold text-base uppercase text-[#111111] mb-2">2. Reseña Institucional</h3>
+          <p class="leading-relaxed text-neutral-700">
+            Fundada en 1992 por Carlos Morales tras décadas como reconocido tallerista de la provincia, AUTOCHAPA MORALES es una empresa netamente familiar de San Juan dedicada a la venta de autopartes nuevas nacionales e importadas para todo tipo de vehículos: autos, camionetas, SUVs y utilitarios. Nos especializamos en la provisión ágil de chapa, carrocería, ópticas, refrigeración y equipamiento 4x4 para camionetas y flotas livianas (Toyota Hilux, Ford Ranger, VW Amarok y utilitarios) que operan en proyectos mineros y contratistas locales.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-display font-extrabold text-base uppercase text-[#111111] mb-2">3. Reconocimientos</h3>
+          <ul class="grid grid-cols-2 gap-2 text-xs font-semibold text-neutral-800">
+            <li class="p-2.5 rounded border border-neutral-200 bg-[#F7F7F7]">• Mercurio de Oro (2023)</li>
+            <li class="p-2.5 rounded border border-neutral-200 bg-[#F7F7F7]">• Premio Mercedario (2024)</li>
+            <li class="p-2.5 rounded border border-neutral-200 bg-[#F7F7F7]">• Premio Mercedario (2026)</li>
+            <li class="p-2.5 rounded border border-neutral-200 bg-[#F7F7F7]">• Mérito Empresarial (2026)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-display font-extrabold text-base uppercase text-[#111111] mb-2">4. Rubros de Provisión (Camionetas, Flotas y Todo Vehículo)</h3>
+          <ul class="space-y-1.5 text-neutral-700 text-xs leading-relaxed">
+            <li><strong class="text-[#111111]">Paragolpes:</strong> Delanteros y traseros —cromados, pintables y estándar— para camionetas 4x4, autos y utilitarios.</li>
+            <li><strong class="text-[#111111]">Repuestos de Carrocería:</strong> Capots, guardabarros, frentes, paneles y piezas estructurales de chapa nuevas para todo tipo de vehículos.</li>
+            <li><strong class="text-[#111111]">Espejos Retrovisores:</strong> Espejos completos (manuales, eléctricos, cromados y con giro), carcasas y cristales.</li>
+            <li><strong class="text-[#111111]">Ópticas y Faros:</strong> Ópticas delanteras, faros traseros y auxiliares homologados para camionetas mineras, autos y utilitarios.</li>
+            <li><strong class="text-[#111111]">Sistemas de Refrigeración:</strong> Radiadores, electroventiladores, condensadores y componentes térmicos.</li>
+            <li><strong class="text-[#111111]">Equipamiento 4x4 y Seguridad Minera:</strong> Cobertores de caja, lonas protectoras, jaulas antivuelco e iluminación y señalización de seguridad para camionetas.</li>
+            <li><strong class="text-[#111111]">Refrigerantes, Anticongelantes y Aditivos:</strong> Líquido refrigerante, anticongelante y aditivos para radiadores para temperaturas extremas.</li>
+          </ul>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- ==================== PREMIOS Y RECONOCIMIENTOS ==================== -->
-  <section id="premios" class="bg-[#F7F7F7] py-16 lg:py-20 border-b border-neutral-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mb-10">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Trayectoria Validada</span>
-        <h2 class="font-display font-black text-3xl sm:text-4xl text-[#111111] uppercase mt-1">Premios y Reconocimientos</h2>
-        <p class="text-neutral-600 mt-2">Distinciones del ámbito provincial y nacional que respaldan nuestro compromiso comercial y la confianza de nuestros clientes.</p>
-      </div>
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    const WHATSAPP_NUMBER = '5492645037769';
+    const EMAIL_ADDRESS = 'autochapamorales@gmail.com';
+    const VALID_SECTIONS = ['inicio', 'sobre-nosotros', 'premios', 'catalogo', 'cotizar', 'contacto'];
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="bg-white rounded-xl border border-neutral-200 border-t-4 border-t-[#D91414] p-6 shadow-sm">
-          <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">2023</div>
-          <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1">Mercurio de Oro</h3>
-          <p class="text-sm text-neutral-600 mt-2">Reconocimiento a la excelencia comercial, trayectoria y prestigio empresario en el rubro automotor.</p>
-        </div>
+    function showSection(sectionId) {
+      if (!VALID_SECTIONS.includes(sectionId)) sectionId = 'inicio';
 
-        <div class="bg-white rounded-xl border border-neutral-200 border-t-4 border-t-[#111111] p-6 shadow-sm">
-          <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">2024</div>
-          <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1">Premio Mercedario</h3>
-          <p class="text-sm text-neutral-600 mt-2">Distinción al liderazgo empresarial y al aporte sostenido al comercio y la industria de San Juan.</p>
-        </div>
+      // Ocultar todas las secciones y mostrar solo la elegida
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.toggle('hidden', sec.id !== sectionId);
+      });
 
-        <div class="bg-white rounded-xl border border-neutral-200 border-t-4 border-t-[#D91414] p-6 shadow-sm">
-          <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">2026</div>
-          <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1">Premio Mercedario</h3>
-          <p class="text-sm text-neutral-600 mt-2">Nueva distinción por continuidad, calidad de atención y consolidación como referente regional.</p>
-        </div>
+      // Resaltar el botón activo en la navbar (desktop y móvil)
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isActive = btn.dataset.nav === sectionId;
+        if (isActive) {
+          btn.classList.add('bg-[#111111]', 'text-white');
+          btn.classList.remove('text-neutral-700', 'hover:text-[#D91414]', 'hover:bg-neutral-100');
+        } else {
+          btn.classList.remove('bg-[#111111]', 'text-white');
+          btn.classList.add('text-neutral-700', 'hover:text-[#D91414]', 'hover:bg-neutral-100');
+        }
+      });
 
-        <div class="bg-white rounded-xl border border-neutral-200 border-t-4 border-t-[#111111] p-6 shadow-sm">
-          <div class="text-xs font-bold uppercase tracking-widest text-[#D91414]">2026</div>
-          <h3 class="font-display font-extrabold text-xl text-[#111111] mt-1">Mérito Empresarial</h3>
-          <p class="text-sm text-neutral-600 mt-2">Galardón al desempeño institucional, solvencia y vocación de servicio en el ámbito nacional.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+      closeMobileMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      history.replaceState(null, '', '#' + sectionId);
+    }
 
-  <!-- ==================== CATÁLOGO (7 CATEGORÍAS, FOCO CAMIONETAS + TODOS LOS VEHÍCULOS) ==================== -->
-  <section id="catalogo" class="bg-white py-16 lg:py-20 border-b border-neutral-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-10">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Repuestos Nuevos Nacionales e Importados</span>
-        <h2 class="font-display font-black text-3xl sm:text-4xl text-[#111111] uppercase mt-1">Catálogo para Camionetas y Todo Tipo de Vehículos</h2>
-        <p class="text-neutral-600 mt-2">Contamos con stock especializado para <strong>camionetas 4x4 y flotas mineras</strong>, además de una amplia línea de repuestos nuevos para <strong>autos, SUVs y utilitarios de todas las marcas</strong>.</p>
-      </div>
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('icon-menu-open');
+      const closeIcon = document.getElementById('icon-menu-close');
+      const btn = document.getElementById('mobile-menu-btn');
+      const isHidden = menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden', !isHidden);
+      closeIcon.classList.toggle('hidden', isHidden);
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
 
-      <!-- Grilla de 7 categorías -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('icon-menu-open');
+      const closeIcon = document.getElementById('icon-menu-close');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (!menu.classList.contains('hidden')) {
+        menu.classList.add('hidden');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
 
-        <!-- 1. Paragolpes -->
-        <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
-          <div class="h-48 bg-white border-b border-neutral-100 p-4 flex items-center justify-center overflow-hidden">
-            <img src="./paragolpe.jpg" alt="Paragolpes" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-          </div>
-          <div class="p-6 flex-1">
-            <h3 class="font-display font-extrabold text-xl text-[#111111] leading-snug">Paragolpes</h3>
-            <p class="text-sm text-neutral-600 mt-2 leading-relaxed">Paragolpes delanteros y traseros —cromados, pintables y estándar— con fuerte foco en camionetas 4x4 de trabajo y disponibilidad para autos y utilitarios de todas las marcas.</p>
-          </div>
-        </div>
+    function buildQuoteMessage() {
+      const empresa = document.getElementById('q-empresa').value.trim() || 'No especificada';
+      const contacto = document.getElementById('q-contacto').value.trim() || 'No especificado';
+      const vehiculo = document.getElementById('q-vehiculo').value.trim() || 'No especificado';
+      const chasis = document.getElementById('q-chasis').value.trim();
+      const notas = document.getElementById('q-notas').value.trim() || 'Consulta general de repuestos';
 
-        <!-- 2. Repuestos de Carrocería -->
-        <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
-          <div class="h-48 bg-white border-b border-neutral-100 p-4 flex items-center justify-center overflow-hidden">
-            <img src="./guardabarro.jpg" alt="Repuestos de Carrocería" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-          </div>
-          <div class="p-6 flex-1">
-            <h3 class="font-display font-extrabold text-xl text-[#111111] leading-snug">Repuestos de Carrocería</h3>
-            <p class="text-sm text-neutral-600 mt-2 leading-relaxed">Capots, guardabarros, frentes, paneles y piezas estructurales de chapa nuevas (nacionales e importadas) para camionetas de flota, autos particulares y utilitarios.</p>
-          </div>
-        </div>
+      let msg = `SOLICITUD DE COTIZACIÓN - AUTOCHAPA MORALES\n`;
+      msg += `Empresa / Cliente: ${empresa}\n`;
+      msg += `Contacto: ${contacto}\n`;
+      msg += `Vehículo: ${vehiculo}\n`;
+      if (chasis) msg += `Chasis/VIN: ${chasis}\n`;
+      msg += `\nDetalle solicitado:\n${notas}\n`;
+      return msg;
+    }
 
-        <!-- 3. Espejos Retrovisores -->
-        <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
-          <div class="h-48 bg-white border-b border-neutral-100 p-4 flex items-center justify-center overflow-hidden">
-            <img src="./espejo.jpg" alt="Espejos Retrovisores" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-          </div>
-          <div class="p-6 flex-1">
-            <h3 class="font-display font-extrabold text-xl text-[#111111] leading-snug">Espejos Retrovisores</h3>
-            <p class="text-sm text-neutral-600 mt-2 leading-relaxed">Espejos completos (manuales, eléctricos, cromados y con luz de giro), carcasas y cristales de recambio para pick-ups en ruta o yacimiento, y para todo tipo de vehículos.</p>
-          </div>
-        </div>
+    function sendWhatsAppQuote() {
+      const text = encodeURIComponent(buildQuoteMessage());
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener');
+    }
 
-        <!-- 4. Ópticas y Faros -->
-        <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
-          <div class="h-48 bg-white border-b border-neutral
+    function sendEmailQuote() {
+      const empresa = document.getElementById('q-empresa').value.trim() || 'Consulta Web';
+      const subject = encodeURIComponent(`Pedido de Cotización - ${empresa}`);
+      const body = encodeURIComponent(buildQuoteMessage());
+      window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+    }
+
+    // Modal Carpeta Proveedor
+    function openDossier() {
+      document.getElementById('dossier-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+    function closeDossier() {
+      document.getElementById('dossier-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDossier();
+    });
+
+    // Cargar sección inicial (soporta enlaces directos con #catalogo, #contacto, etc.)
+    const initialHash = window.location.hash.replace('#', '');
+    showSection(VALID_SECTIONS.includes(initialHash) ? initialHash : 'inicio');
+  </script>
+</body>
+</html>
