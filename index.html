@@ -270,10 +270,12 @@
       </div>
     </section>
 
-    <!-- 2. SOBRE NOSOTROS -->
+    <!-- 2. SOBRE NOSOTROS + GALERÍA DE FOTOS -->
     <section id="sobre-nosotros" class="page-section hidden py-10 sm:py-14 lg:py-18">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="liquid-card rounded-3xl p-7 sm:p-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+        <!-- Historia -->
+        <div class="liquid-card rounded-3xl p-7 sm:p-10 max-w-4xl mx-auto">
           <div class="mb-7">
             <span class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Nuestra Historia</span>
             <h2 class="font-display font-black text-3xl sm:text-4xl text-[#111111] uppercase mt-1">Sobre Nosotros</h2>
@@ -291,16 +293,76 @@
               Acompañamos a conductores particulares, chapistas, mecánicos y talleres de toda la provincia con un amplio stock en chapa, carrocería, parrillas, ópticas, espejos, refrigeración, cerrajería, accesorios y cosmética automotor. Además, brindamos atención a empresas y flotas de trabajo, incluyendo líneas de equipamiento para camionetas 4x4 y vehículos afectados a la actividad productiva y minera.
             </p>
           </div>
+        </div>
 
-          <div class="mt-9 pt-6 border-t border-neutral-200/70 flex flex-wrap gap-3">
-            <button type="button" onclick="showSection('premios')" class="px-5 py-3 rounded-xl liquid-btn-red text-white text-xs font-bold uppercase tracking-wider transition">
-              Ver Premios y Reconocimientos
+        <!-- Galería de Fotos -->
+        <div>
+          <div class="mb-6 text-center sm:text-left">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#D91414]">Nuestro Local y Trayectoria</span>
+            <h3 class="font-display font-black text-2xl sm:text-3xl text-[#111111] uppercase mt-1">Galería de Fotos</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Foto 1 -->
+            <button type="button" onclick="openLightbox('./galeria1.jpeg', 'Nuestro local en Av. Rioja Norte 546')" class="group liquid-card rounded-2xl overflow-hidden text-left focus:outline-none">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+                <img src="./galeria1.jpeg" alt="Nuestro local en Av. Rioja Norte 546" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+              </div>
+              <div class="px-4 py-3 text-xs font-semibold text-neutral-700">Nuestro local en Av. Rioja Norte 546</div>
             </button>
-            <button type="button" onclick="showSection('opiniones')" class="px-5 py-3 rounded-xl liquid-btn-glass text-[#111111] text-xs font-bold uppercase tracking-wider transition">
-              Opiniones de Clientes
+
+            <!-- Foto 2 -->
+            <button type="button" onclick="openLightbox('./galeria2.jpeg', 'Atención personalizada')" class="group liquid-card rounded-2xl overflow-hidden text-left focus:outline-none">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+                <img src="./galeria2.jpeg" alt="Atención personalizada" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+              </div>
+              <div class="px-4 py-3 text-xs font-semibold text-neutral-700">Atención personalizada</div>
+            </button>
+
+            <!-- Foto 3 -->
+            <button type="button" onclick="openLightbox('./galeria3.jpeg', 'Amplio stock de repuestos')" class="group liquid-card rounded-2xl overflow-hidden text-left focus:outline-none">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+                <img src="./galeria3.jpeg" alt="Amplio stock de repuestos" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+              </div>
+              <div class="px-4 py-3 text-xs font-semibold text-neutral-700">Amplio stock de repuestos</div>
+            </button>
+
+            <!-- Foto 4 -->
+            <button type="button" onclick="openLightbox('./galeria4.jpeg', 'Trayectoria familiar desde 1992')" class="group liquid-card rounded-2xl overflow-hidden text-left focus:outline-none">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+                <img src="./galeria4.jpeg" alt="Trayectoria familiar desde 1992" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+              </div>
+              <div class="px-4 py-3 text-xs font-semibold text-neutral-700">Trayectoria familiar desde 1992</div>
+            </button>
+
+            <!-- Foto 5 -->
+            <button type="button" onclick="openLightbox('./galeria5.jpeg', 'Premios y reconocimientos')" class="group liquid-card rounded-2xl overflow-hidden text-left focus:outline-none">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+                <img src="./galeria5.jpeg" alt="Premios y reconocimientos" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+              </div>
+              <div class="px-4 py-3 text-xs font-semibold text-neutral-700">Premios y reconocimientos</div>
+            </button>
+
+            <!-- Foto 6 -->
+            <button type="button" onclick="openLightbox('./galeria6.jpeg', 'Nuestro equipo de trabajo')" class="group liquid-card rounded-2xl overflow-hidden text-left focus:outline-none">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+                <img src="./galeria6.jpeg" alt="Nuestro equipo de trabajo" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+              </div>
+              <div class="px-4 py-3 text-xs font-semibold text-neutral-700">Nuestro equipo de trabajo</div>
             </button>
           </div>
         </div>
+
+        <!-- Botones de navegación -->
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button type="button" onclick="showSection('premios')" class="px-5 py-3 rounded-xl liquid-btn-red text-white text-xs font-bold uppercase tracking-wider transition">
+            Ver Premios y Reconocimientos
+          </button>
+          <button type="button" onclick="showSection('opiniones')" class="px-5 py-3 rounded-xl liquid-btn-glass text-[#111111] text-xs font-bold uppercase tracking-wider transition">
+            Opiniones de Clientes
+          </button>
+        </div>
+
       </div>
     </section>
 
@@ -841,6 +903,17 @@
     <span class="hidden sm:inline">WhatsApp 264 503-7769</span>
   </a>
 
+  <!-- ==================== VISOR DE FOTOS AMPLIADAS (LIGHTBOX) ==================== -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full bg-white/10 backdrop-blur-xl border border-white/25 rounded-3xl overflow-hidden shadow-2xl">
+      <button type="button" onclick="closeLightbox()" aria-label="Cerrar foto" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-[#D91414] text-white font-bold text-lg flex items-center justify-center transition">
+        ✕
+      </button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[80vh] object-contain bg-black/40">
+      <div id="lightbox-caption" class="px-5 py-3 text-sm font-medium text-white text-center bg-black/50"></div>
+    </div>
+  </div>
+
   <!-- ==================== SCRIPTS ==================== -->
   <script>
     const WHATSAPP_NUMBER = '5492645037769';
@@ -893,6 +966,23 @@
         btn.setAttribute('aria-expanded', 'false');
       }
     }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-img').alt = caption;
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
 
     function buildQuoteMessage() {
       const contacto = document.getElementById('q-contacto').value.trim() || 'No especificado';
